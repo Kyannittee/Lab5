@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% from 'form_macros.html' import render_field, render_select %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">Редактирование пользователя {{ user.username }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('edit_user', user_id=user.id) }}">
+                    <div class="alert alert-info">
+                        <strong>Логин:</strong> {{ user.username }} (нельзя изменить)
+                    </div>
+                    
+                    <hr>
+                    <h6>Персональные данные</h6>
+                    
+                    {{ render_field('last_name', 'Фамилия', user.last_name or '', errors) }}
+                    {{ render_field('first_name', 'Имя*', user.first_name or '', errors) }}
+                    {{ render_field('patronymic', 'Отчество', user.patronymic or '', errors) }}
+                    
+                    <!-- Выбор роли с проверкой прав -->
+                    {% if current_user.role.name == 'admin' %}
+                        {{ render_select('role_id', 'Роль', roles, user.role_id or '', errors) }}
+                    {% else %}
+                        <input type="hidden" name="role_id" value="{{ user.role_id }}">
+                        <div class="mb-3">
+                            <label class="form-label">Роль</label>
+                            <input type="text" class="form-control" value="{{ user.role.name if user.role else '—' }}" disabled>
+                        </div>
+                    {% endif %}
+
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-muted">
+                <small>* - обязательные поля</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

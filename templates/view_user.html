@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">Информация о пользователе</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th style="width: 200px;">ID:</th>
+                        <td>{{ user.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>Логин:</th>
+                        <td>{{ user.username }}</td>
+                    </tr>
+                    <tr>
+                        <th>Фамилия:</th>
+                        <td>{{ user.last_name or '—' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Имя:</th>
+                        <td>{{ user.first_name or '—' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Отчество:</th>
+                        <td>{{ user.patronymic or '—' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Роль:</th>
+                        <td>
+                            {% if user.role %}
+                                <span class="badge bg-info">{{ user.role.name }}</span>
+                                <small class="text-muted d-block">{{ user.role.description or '' }}</small>
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Дата создания:</th>
+                        <td>{{ user.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Назад</a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('edit_user', user_id=user.id) }}" class="btn btn-warning">Редактировать</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

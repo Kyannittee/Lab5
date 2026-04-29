@@ -1,0 +1,37 @@
+{% macro render_field(field_name, field_label, field_value='', field_type='text', field_errors={}) %} <!-- для текстовых полей -->
+<div class="mb-3">
+    <label for="field_{{ field_name }}" class="form-label">{{ field_label }}</label>
+    <input type="{{ field_type }}"
+           class="form-control {% if field_errors and field_errors.get(field_name) %}is-invalid{% endif %}"
+           id="field_{{ field_name }}"
+           name="{{ field_name }}"
+           value="{{ field_value }}">
+    {% if field_errors and field_errors.get(field_name) %}
+    <div class="invalid-feedback">
+        {{ field_errors.get(field_name) }}
+    </div>
+    {% endif %}
+</div>
+{% endmacro %}
+
+{% macro render_select(field_name, field_label, option_list, selected_value='', field_errors={}) %} <!-- для выпадающих списков -->
+<div class="mb-3">
+    <label for="select_{{ field_name }}" class="form-label">{{ field_label }}</label>
+    <select class="form-select {% if field_errors and field_errors.get(field_name) %}is-invalid{% endif %}"
+            id="select_{{ field_name }}"
+            name="{{ field_name }}">
+        <option value="">-- Не выбрано --</option>
+        {% for option in option_list %}
+        <option value="{{ option.id }}"
+                {% if selected_value|int == option.id %}selected{% endif %}>
+            {{ option.name }}
+        </option>
+        {% endfor %}
+    </select>
+    {% if field_errors and field_errors.get(field_name) %}
+    <div class="invalid-feedback">
+        {{ field_errors.get(field_name) }}
+    </div>
+    {% endif %}
+</div>
+{% endmacro %}
